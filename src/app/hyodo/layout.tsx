@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import HyodoHeader from "@/hyodo/components/Header";
 import HyodoFooter from "@/hyodo/components/Footer";
-import { SITE_NAME, TAGLINE } from "@/hyodo/lib/site";
+import { DESCRIPTION, SITE_NAME, TAGLINE } from "@/hyodo/lib/site";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} – ${TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: TAGLINE,
+  description: DESCRIPTION,
   applicationName: SITE_NAME,
   icons: {
     icon: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_NAME,
-    description: TAGLINE,
+    description: DESCRIPTION,
     images: [{ url: "/hyodo/AppIcon.png", width: 1024, height: 1024 }],
   },
 };
