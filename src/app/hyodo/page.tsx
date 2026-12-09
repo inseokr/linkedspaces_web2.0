@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import StoreBadges from "@/hyodo/components/StoreBadges";
-import { SITE_NAME, TAGLINE } from "@/hyodo/lib/site";
+import { DESCRIPTION, SITE_NAME, TAGLINE } from "@/hyodo/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE_NAME} – ${TAGLINE}` },
-  description: TAGLINE,
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
 };
 
@@ -16,13 +16,18 @@ const BENEFITS = [
   },
   {
     emoji: "🔔",
-    title: "A gentle alert if it's quiet too long",
-    body: "A normal day stays quiet. If the phone sits untouched at home longer than you choose (8, 12 or 24 hours), you get an alert.",
+    title: "A home inactivity alert",
+    body: "A normal day stays quiet. If their phone sits unused at home longer than the limit you choose (6, 8, 12 or 24 hours), you get an alert, so you can check in.",
   },
   {
     emoji: "💜",
     title: "Knock knock",
     body: "One tap says “thinking of you.” You'll see when they've seen it, and they can knock back.",
+  },
+  {
+    emoji: "👨‍👩‍👧",
+    title: "The family room",
+    body: "Everyone in the family shares one room for knocks, short typed messages and voice notes. Messages are kept for 7 days. Add a photo, if you like, so they can see who it's from.",
   },
 ];
 
@@ -64,16 +69,17 @@ export default function HyodoHomePage() {
               className="h-[72px] w-[72px] rounded-[20px] shadow-[0_10px_30px_rgba(78,59,160,0.25)] sm:h-[88px] sm:w-[88px] sm:rounded-[22px]"
             />
             <h1 className="mt-6 text-[2.25rem] leading-[1.1] font-semibold sm:text-5xl">
-              Know they&rsquo;re OK.
+              A quiet check-in
               <br />
               <span className="text-[var(--hw-brand)]">
-                Let them know they&rsquo;re loved.
+                for the people you love.
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--hw-ink-soft)]">
-              {SITE_NAME} is a gentle safety net for someone who lives alone,
-              like a parent, grandparent or friend. Their phone already knows
-              when it&rsquo;s being used. {SITE_NAME} simply notices.
+              {SITE_NAME} is a gentle check-in for someone who lives alone, like
+              a parent, grandparent or friend. No cameras in their home, no
+              wearables, nothing they have to remember. Their phone already
+              knows when it&rsquo;s being used. {SITE_NAME} simply notices.
             </p>
             <StoreBadges className="mt-7" />
           </div>
@@ -104,7 +110,7 @@ export default function HyodoHomePage() {
         <h2 id="benefits" className="sr-only">
           What {SITE_NAME} does
         </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((b) => (
             <li key={b.title} className="hw-card p-6">
               <div
@@ -129,8 +135,7 @@ export default function HyodoHomePage() {
             A normal day stays quiet
           </h2>
           <p className="mt-2 max-w-xl text-[var(--hw-ink-soft)]">
-            No buttons to press, no &ldquo;I&rsquo;m OK&rdquo; every morning.
-            Using their phone is enough.
+            Nothing to remember. Using their phone is enough.
           </p>
         </div>
         <div className="mx-auto mt-6 max-w-[64rem]">
@@ -159,17 +164,23 @@ export default function HyodoHomePage() {
       <section className="hw-container pb-4">
         <div className="rounded-[1.75rem] bg-[var(--hw-brand)] px-6 py-10 text-center text-white sm:px-10 sm:py-14">
           <p className="hw-display text-2xl leading-snug font-semibold text-white sm:text-3xl">
-            No cameras. No tracking.
+            No cameras in their home.
             <br className="sm:hidden" /> Just home or away.
           </p>
           <p className="mx-auto mt-3 max-w-lg text-white/85">
             Your family sees home or away, when the phone was last used, and
-            phone health. That&rsquo;s it. No ads, and we never sell your data.
+            phone health. That&rsquo;s it. The camera is used only for your
+            optional profile photo. No ads, and we never sell your data.
           </p>
           <div className="mt-7 flex justify-center">
             <StoreBadges className="justify-center" />
           </div>
         </div>
+        <p className="mx-auto mt-6 max-w-xl text-center text-sm text-[var(--hw-muted)]">
+          {SITE_NAME} is not a medical device or an emergency service. It
+          can&rsquo;t call for help. If you think someone is in danger, call
+          your local emergency number.
+        </p>
       </section>
     </>
   );
