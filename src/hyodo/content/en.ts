@@ -34,7 +34,7 @@ Hyodo looks at a few signals, from strongest to weakest. Any one of them tells H
 
 If none of these happens for longer than the **quiet limit** your family chose, Hyodo **asks her first**: her phone shows "Are you OK?" with "I'm OK" and "Ask someone to call me". If she doesn't answer within the wait time your family chose, her family is alerted. Any signal, such as using her phone or walking, also counts as an answer.
 
-**"I'm going out."** She can tap this, with a rough return time, so nobody is alerted while she is away from her phone. Her family sees "Out". This is something she tells Hyodo herself. It isn't worked out from her location. Hyodo keeps only a running total of her steps while she is out, and a few recent step counts to tell when she is up.
+**"I'm going out."** She can tap this, with a rough return time, so nobody is alerted while she is away from her phone. Her family sees "Out". This is something she tells Hyodo herself. It isn't worked out from her location. Hyodo keeps only a running total of her steps while she is out, and a few recent morning step counts to tell when she is up.
 
 **Sleeping hours.** Hyodo learns her usual sleeping hours from when her phone is still at night. It keeps a short summary of each of the last **14 nights** (when her phone went still, when it woke, and when she got up) and uses the last 14 to set her sleeping hours once there are enough nights. Her family can change the hours at any time, and what they set wins. Quiet time doesn't count against her while she sleeps. We don't keep a log of each signal.
 
@@ -42,7 +42,7 @@ If none of these happens for longer than the **quiet limit** your family chose, 
 
 | Data | Why |
 |---|---|
-| **Phone use, steps, charging.** *When* the phone was unlocked or opened, step counts in 5-minute groups (optional), and when it was plugged in or unplugged. | To tell whether her day is going as usual, and to ask her first and alert her family if it is quiet for too long. We see only *when*, never *what* you did. Steps are shown to the family only as part of "active". |
+| **Phone use, steps, charging.** *When* the phone was unlocked or opened, step counts in 5-minute groups (optional), and when it was plugged in or unplugged. | To tell whether her day is going as usual, and to ask her first and alert her family if it is quiet for too long. We see only *when*, never *what* you did. We never receive routes or places. Steps are shown to the family only as part of "active". |
 | **"I'm going out" and its return time** | So nobody is alerted while she is out, and her family sees "Out". |
 | **Sleeping hours and the last 14 nights.** For each night, when the phone went still, when it woke, and when she got up. | To learn her sleeping hours, to avoid alerts while she sleeps, and to tell her family when she is up. |
 | **Phone health.** Battery level, charging, notification and motion permission, app version. | To tell your family when Hyodo can't do its job, for example because the phone is dead or notifications are off. |
@@ -54,14 +54,16 @@ If none of these happens for longer than the **quiet limit** your family chose, 
 | **Device details.** Phone model and maker, operating system version, language and region setting, and time zone. | To find problems that affect certain phones or versions, and to read her sleeping hours in her own time zone. |
 | **Device account and push token** | An anonymous account for this phone (a random ID) and the token used to deliver notifications. The ID also groups the app usage above by phone. No email, phone number, or password. |
 
-## What we no longer keep
+## Location
 
-Earlier versions of Hyodo used a home location and showed "home" or "away". Hyodo no longer uses location. On ${LOCATION_DELETED_ON} we deleted every stored home location and all "home" and "away" history from our servers. Older app versions that still send location are ignored, and what they send is not stored. Deleted home locations may remain in encrypted database backups for up to ${BACKUP_RETENTION_DAYS}, then expire.
+Hyodo doesn't use location. The app doesn't request location permission, and it doesn't use GPS, Wi-Fi or cell towers to find where you are. Earlier versions let the watched person set a home point on a map. **Those stored home locations were deleted on ${LOCATION_DELETED_ON}**, together with the home or away history that went with them. Any location setting still left on your phone from an older version stops working once you update, and anything an older version still sends is ignored and not stored.
+
+[PLACEHOLDER, owner to confirm before release: Deleted home locations may remain in encrypted database backups for up to ${BACKUP_RETENTION_DAYS}, then expire.]
 
 ## Who can see it
 
 - **Your family:** only what's in the short version, including the family room and your profile photo, and only people connected with your family code.
-- **Our team:** app usage, device details, and your family's status, together with your device ID, the names you entered, and your family code, in an internal dashboard. We use it only to support and improve Hyodo. It shows counts for sleep and night summaries, never a night-by-night record.
+- **Our team:** app usage, device details, and your family's status, together with your device ID, the names you entered, and your family code, in an internal dashboard. We use it only to support and improve Hyodo. It shows only counts for night summaries and steps, never the details.
 - **Service providers:** our server host (Heroku / MongoDB) stores the data for us. Apple and Google deliver notifications.
 - We don't share data with anyone else, we don't sell it, and we don't use it for advertising.
 
@@ -71,10 +73,11 @@ Earlier versions of Hyodo used a home location and showed "home" or "away". Hyod
 - **Knock words:** until the next knock, or for 12 hours, whichever comes first.
 - **Profile photos:** until you replace or remove them, leave your family, delete your data, or your family is deleted.
 - **Night summaries:** the last 14 nights only. Older nights are replaced as new ones are added, and all are deleted with the family.
-- **Steps:** only a running total while she is out, and a few recent step counts. We don't keep a day-by-day step history.
-- **Family status:** only the current state, overwritten as things change. When everyone leaves a family, the family is deleted. When the watched person leaves, their name and status are cleared right away.
+- **Steps:** only a running total while she is out, and a few recent morning step counts. We don't keep a day-by-day step history.
+- **Family status:** only the current state, overwritten as things change. When everyone leaves a family, the family is deleted. When the watched person leaves, their name, status and night summaries are cleared right away.
 - **App usage:** up to 180 days, then deleted automatically.
 - **Which days each phone used Hyodo:** up to 400 days, to count how many people come back.
+- **Backups:** see the Location section above.
 - Totals that don't identify anyone, such as how many knocks were sent on a day, may be kept longer.
 
 ## Deleting your data
@@ -87,7 +90,7 @@ Earlier versions of Hyodo used a home location and showed "home" or "away". Hyod
 
 Hyodo lets you add a profile photo. It is optional, and you can skip it. Camera and photo library access is used only for this.
 
-- **What we collect:** a photo you choose from your library or take with the camera. We remove the location data stored in the photo (EXIF) before we keep it.
+- **What we collect:** a photo you choose from your library or take with the camera. We remove the data stored inside the photo (EXIF), including any place it was taken, before we keep it.
 - **Who sees it:** only people in your own family. It is never shown to anyone outside your family, and there is no public link to it. Our team's dashboard shows only whether you have a photo (yes or no), never the photo itself.
 - **Where it is stored:** privately on our server, and sent only to members of your family.
 - **How long we keep it:** until you replace or remove it, leave your family, use **Settings → Delete my data**, or your family is deleted. It is deleted at that time.
@@ -141,7 +144,7 @@ If you think someone is in danger, call them or call your local emergency number
 
 ## Your data
 
-How we handle data is described in the [Privacy Policy](/homewatch/privacy). You can delete your data at any time in the app.
+How we handle data is described in the [Privacy Policy](/homewatch/privacy), including the 14-day night summaries and the deletion of stored home locations on ${LOCATION_DELETED_ON}. You can delete your data at any time in the app.
 
 ## No warranty, and limits on liability
 
@@ -178,7 +181,9 @@ _Last updated: ${LAST_UPDATED}_ · [한국어](/homewatch/support?lang=ko) · [P
 
 **What are sleeping hours?** Hyodo learns when her phone is usually still at night, from the last 14 nights, so a quiet night isn't a worry. Her family can change the hours in Settings → Mom's day, or switch back to the learned hours. The "Mom is up" notification is optional and can be turned off.
 
-**Does it track my location?** No. Hyodo doesn't use location. It doesn't ask for location permission and doesn't know where the phone is. Your family never sees a place or a map, and not "home" or "away" either. It only counts phone use, steps and charging, plus your hellos.
+**Does it track my location?** No. Hyodo doesn't use location at all, and it never shows a place or a position. Your family never sees "home" or "away" either. Stored home locations were deleted on ${LOCATION_DELETED_ON}.
+
+**What does Hyodo use instead?** Phone use (when the phone was last unlocked or opened), steps (from Motion & Fitness on iPhone or Physical activity on Android), charging, and hellos in the family room. We also keep a short summary of each night for the last 14 nights. The [Privacy Policy](/homewatch/privacy) has the details.
 
 **What's the family room?** A private room shared by everyone who joined with your family code. You can send typed messages (up to 80 letters) and short voice notes. They stay in the room for 7 days, then are deleted automatically. No one outside your family can see them.
 

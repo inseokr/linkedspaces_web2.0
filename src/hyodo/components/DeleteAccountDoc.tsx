@@ -30,7 +30,7 @@ const T = {
       "Your account and your family link",
       "Your family room messages and voice notes",
       "Your profile photo",
-      "Your night summaries and sleeping hours",
+      "Your night summaries",
       "Your app usage history",
       "Your data on your phone",
     ],
@@ -48,7 +48,7 @@ const T = {
       "내 데이터 삭제를 누르고 확인합니다.",
     ],
     inAppNote:
-      "계정, 가족 연결, 가족방 메시지와 음성 메시지, 프로필 사진, 밤 요약, 앱 사용 기록이 서버에서 삭제되고 휴대폰의 데이터도 지워집니다. 되돌릴 수 없습니다.",
+      "계정, 가족 연결, 가족방 메시지와 음성 메시지, 프로필 사진, 밤별 요약, 앱 사용 기록이 서버에서 삭제되고 휴대폰의 데이터도 지워집니다. 되돌릴 수 없습니다.",
     noApp: "앱이 더 이상 없으신가요?",
     mailSubject: "Hyodo 내 데이터 삭제 요청",
     mailBody:
@@ -61,7 +61,7 @@ const T = {
       "계정과 가족 연결",
       "가족방 메시지와 음성 메시지",
       "프로필 사진",
-      "밤 요약과 주무시는 시간",
+      "밤별 요약",
       "앱 사용 기록",
       "휴대폰에 있는 데이터",
     ],

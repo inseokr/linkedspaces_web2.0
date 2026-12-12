@@ -13,8 +13,8 @@ export const COMPANY = "LinkedSpaces LLC";
  * Shown at the top of the legal pages. Update when the text changes, and keep
  * in step with the pocketverse hosted pages (src/server/homewatch/pages).
  */
-export const LAST_UPDATED = "December 11, 2026";
-export const LAST_UPDATED_KO = "2026년 12월 11일";
+export const LAST_UPDATED = "[RELEASE DATE: fill in on release day]";
+export const LAST_UPDATED_KO = "[출시일: 출시 당일 입력]";
 
 /**
  * Release-day facts for the privacy policy. Fill both in (EN and KO) before
@@ -23,8 +23,8 @@ export const LAST_UPDATED_KO = "2026년 12월 11일";
  * - the longest MongoDB Atlas snapshot retention (owner to confirm).
  * While they hold the bracketed text, the pages show it as a visible placeholder.
  */
-export const LOCATION_DELETED_ON = "[release date: fill in on release day]";
-export const LOCATION_DELETED_ON_KO = "[출시일: 출시 당일에 입력]";
+export const LOCATION_DELETED_ON = "[RELEASE DATE: fill in on release day]";
+export const LOCATION_DELETED_ON_KO = "[출시일: 출시 당일 입력]";
 export const BACKUP_RETENTION_DAYS =
   "[N days: owner to confirm Atlas snapshot policy]";
 export const BACKUP_RETENTION_DAYS_KO =
