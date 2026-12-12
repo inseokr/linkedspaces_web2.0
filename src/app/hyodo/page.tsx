@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 
 const BENEFITS = [
   {
-    emoji: "🏠",
-    title: "Home or away",
-    body: "See whether they're home, and when their phone was last used. Never where they are, and never what they did.",
+    emoji: "🌤️",
+    title: "Her day, at a glance",
+    body: "See whether she's up, active, quiet, out or asleep, and when her phone was last used. It comes from phone use, steps, charging and her hellos. Never her location, and never what she did.",
   },
   {
     emoji: "🔔",
-    title: "A home inactivity alert",
-    body: "A normal day stays quiet. If their phone sits unused at home longer than the limit you choose (6, 8, 12 or 24 hours), you get an alert, so you can check in.",
+    title: "We ask her first",
+    body: "A normal day stays quiet. If her phone is quiet longer than the limit you choose, it asks her “Are you OK?” first. You're alerted only if she doesn't answer. Going out? She taps “I'm going out”, and nobody is alerted while she's away. Hyodo also learns her usual sleeping hours, and you can adjust them.",
   },
   {
     emoji: "💜",
@@ -34,12 +34,12 @@ const BENEFITS = [
 const SCREENSHOTS = [
   {
     file: "01-know",
-    alt: "Home screen showing they're home and when the phone was last used",
+    alt: "Screen showing how their day is going and when the phone was last used",
   },
   { file: "02-knock", alt: "Sending a knock that says thinking of you" },
   {
     file: "03-alert",
-    alt: "An alert after the phone has been quiet at home too long",
+    alt: "An alert after the phone has been quiet too long",
   },
   { file: "04-easy", alt: "Setup with a 6-character family code" },
   { file: "05-love", alt: "A knock received, with the option to knock back" },
@@ -78,8 +78,9 @@ export default function HyodoHomePage() {
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--hw-ink-soft)]">
               {SITE_NAME} is a gentle check-in for someone who lives alone, like
               a parent, grandparent or friend. No cameras in their home, no
-              wearables, nothing they have to remember. Their phone already
-              knows when it&rsquo;s being used. {SITE_NAME} simply notices.
+              location, no wearables, nothing they have to remember. Their phone
+              already knows when it&rsquo;s being used. {SITE_NAME} simply
+              notices, and asks them first before it ever worries you.
             </p>
             <StoreBadges className="mt-7" />
           </div>
@@ -164,13 +165,15 @@ export default function HyodoHomePage() {
       <section className="hw-container pb-4">
         <div className="rounded-[1.75rem] bg-[var(--hw-brand)] px-6 py-10 text-center text-white sm:px-10 sm:py-14">
           <p className="hw-display text-2xl leading-snug font-semibold text-white sm:text-3xl">
-            No cameras in their home.
-            <br className="sm:hidden" /> Just home or away.
+            No cameras. No location.
+            <br className="sm:hidden" /> Just a quiet check-in.
           </p>
           <p className="mx-auto mt-3 max-w-lg text-white/85">
-            Your family sees home or away, when the phone was last used, and
-            phone health. That&rsquo;s it. The camera is used only for your
-            optional profile photo. No ads, and we never sell your data.
+            Hyodo doesn&rsquo;t use location. It only counts phone use, steps
+            and charging, plus hellos in the family room, and your family sees
+            how her day is going and when the phone was last used. The camera is
+            used only for your optional profile photo. No ads, and we never sell
+            your data.
           </p>
           <div className="mt-7 flex justify-center">
             <StoreBadges className="justify-center" />
