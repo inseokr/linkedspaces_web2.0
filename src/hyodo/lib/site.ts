@@ -5,7 +5,7 @@ export const SITE_NAME = "Hyodo";
 export const TAGLINE = "A quiet check-in, no cameras";
 /** App Store promotional text (marketing, ios-app-store-release.md). */
 export const DESCRIPTION =
-  "Check in without calling. Hyodo stays quiet on a normal day, and sends a home inactivity alert only if a phone sits unused at home for too long.";
+  "Check in without calling. Hyodo stays quiet on a normal day. If a phone has been quiet for too long, it asks her first, and only then lets the family know. No location.";
 export const SUPPORT_EMAIL = "yoobin@linkedspaces.com";
 export const COMPANY = "LinkedSpaces LLC";
 
@@ -13,8 +13,22 @@ export const COMPANY = "LinkedSpaces LLC";
  * Shown at the top of the legal pages. Update when the text changes, and keep
  * in step with the pocketverse hosted pages (src/server/homewatch/pages).
  */
-export const LAST_UPDATED = "December 8, 2026";
-export const LAST_UPDATED_KO = "2026년 12월 8일";
+export const LAST_UPDATED = "December 11, 2026";
+export const LAST_UPDATED_KO = "2026년 12월 11일";
+
+/**
+ * Release-day facts for the privacy policy. Fill both in (EN and KO) before
+ * this goes live, in step with pocketverse src/server/homewatch/pages (HOME-72):
+ * - the date the stored home locations were deleted (backend release day);
+ * - the longest MongoDB Atlas snapshot retention (owner to confirm).
+ * While they hold the bracketed text, the pages show it as a visible placeholder.
+ */
+export const LOCATION_DELETED_ON = "[release date: fill in on release day]";
+export const LOCATION_DELETED_ON_KO = "[출시일: 출시 당일에 입력]";
+export const BACKUP_RETENTION_DAYS =
+  "[N days: owner to confirm Atlas snapshot policy]";
+export const BACKUP_RETENTION_DAYS_KO =
+  "[N일: Atlas 스냅샷 보관 기간을 확인한 뒤 입력]";
 
 export type Locale = "en" | "ko";
 
