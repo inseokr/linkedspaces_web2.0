@@ -33,16 +33,29 @@ const BENEFITS = [
 
 const SCREENSHOTS = [
   {
-    file: "01-know",
-    alt: "Screen showing how their day is going and when the phone was last used",
+    file: "01-day-at-a-glance",
+    alt: "Mom's day as a sun: she's active and used her phone 12 minutes ago",
   },
-  { file: "02-knock", alt: "Sending a knock that says thinking of you" },
   {
-    file: "03-alert",
-    alt: "An alert after the phone has been quiet too long",
+    file: "02-asks-first",
+    alt: "Quiet for a while: her phone is asking “Are you OK?” before anyone is alerted",
   },
-  { file: "04-easy", alt: "Setup with a 6-character family code" },
-  { file: "05-love", alt: "A knock received, with the option to knock back" },
+  {
+    file: "03-one-tap",
+    alt: "Her full-screen “Are you OK?” with one big “I'm OK” button",
+  },
+  {
+    file: "04-going-out",
+    alt: "She tapped “I'm going out”, so nobody is alerted until she's back",
+  },
+  {
+    file: "05-family-room",
+    alt: "The family room with a voice note and a “Did you eat?” question",
+  },
+  {
+    file: "06-moms-day",
+    alt: "Settings for Mom's day: learned sleeping hours and the quiet limit",
+  },
 ];
 
 export default function HyodoHomePage() {
@@ -89,8 +102,8 @@ export default function HyodoHomePage() {
             <div className="rounded-[2.75rem] bg-[var(--hw-ink)] p-2.5 shadow-[0_24px_60px_rgba(35,21,69,0.28)]">
               <video
                 className="block aspect-[886/1920] w-full rounded-[2.25rem] bg-[var(--hw-lilac)] object-cover"
-                src="/hyodo/HomeWatch-preview-6.9.mp4"
-                poster="/hyodo/screenshots/web/01-know.jpg"
+                src="/hyodo/Hyodo-preview-6.9.mp4"
+                poster="/hyodo/screenshots/web/01-day-at-a-glance.jpg"
                 autoPlay
                 muted
                 loop

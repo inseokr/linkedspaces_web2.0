@@ -138,7 +138,7 @@ If you think someone is in danger, call them or call your local emergency number
 
 ## The service
 
-- Hyodo 1.0 is free.
+- Hyodo is free.
 - We may change, pause or end features. If paid features come later, they'll be clearly marked, and we won't charge you without your agreement.
 - We may suspend access that breaks these terms.
 
