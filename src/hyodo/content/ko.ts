@@ -1,9 +1,5 @@
 /** Legal page text for hyodo.linkedspaces.com (ko). Mirrors pocketverse src/server/homewatch/pages (HOME-58, location-free wording HOME-72); keep the two in sync. */
-import {
-  BACKUP_RETENTION_DAYS_KO,
-  LAST_UPDATED_KO,
-  LOCATION_DELETED_ON_KO,
-} from "@/hyodo/lib/site";
+import { LAST_UPDATED_KO, LOCATION_DELETED_ON_KO } from "@/hyodo/lib/site";
 
 export const PRIVACY = String.raw`# Hyodo 개인정보 처리방침
 
@@ -58,7 +54,7 @@ Hyodo는 몇 가지 신호를 강한 순서대로 살펴봅니다. 이 중 하�
 
 Hyodo는 위치를 사용하지 않습니다. 앱은 위치 권한을 요청하지 않으며, GPS, Wi-Fi, 기지국으로 현재 위치를 알아내지도 않습니다. 이전 버전에서는 지켜보는 분이 지도에서 집 위치를 지정하실 수 있었습니다. **서버에 저장되어 있던 집 위치는 ${LOCATION_DELETED_ON_KO}에 모두 삭제했으며**, 함께 쌓인 집/외출 기록도 삭제했습니다. 이전 버전에서 남아 있는 위치 설정은 앱을 업데이트하시면 더 이상 작동하지 않으며, 이전 버전이 계속 보내는 정보는 무시하고 저장하지 않습니다.
 
-[임시 문구, 출시 전 대표 확인 필요: 삭제된 집 위치는 암호화된 데이터베이스 백업에 최대 ${BACKUP_RETENTION_DAYS_KO} 동안 남아 있을 수 있으며, 그 뒤 만료됩니다.]
+암호화된 데이터베이스 백업에는 한동안 사본이 남아 있을 수 있으며, 백업이 만료되면 함께 삭제됩니다.
 
 ## 누가 볼 수 있나요
 

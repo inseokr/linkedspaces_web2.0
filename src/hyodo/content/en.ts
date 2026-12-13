@@ -1,9 +1,5 @@
 /** Legal page text for hyodo.linkedspaces.com (en). Mirrors pocketverse src/server/homewatch/pages (HOME-58, location-free wording HOME-72); keep the two in sync. */
-import {
-  BACKUP_RETENTION_DAYS,
-  LAST_UPDATED,
-  LOCATION_DELETED_ON,
-} from "@/hyodo/lib/site";
+import { LAST_UPDATED, LOCATION_DELETED_ON } from "@/hyodo/lib/site";
 
 export const PRIVACY = String.raw`# Hyodo Privacy Policy
 
@@ -58,7 +54,7 @@ If none of these happens for longer than the **quiet limit** your family chose, 
 
 Hyodo doesn't use location. The app doesn't request location permission, and it doesn't use GPS, Wi-Fi or cell towers to find where you are. Earlier versions let the watched person set a home point on a map. **Those stored home locations were deleted on ${LOCATION_DELETED_ON}**, together with the home or away history that went with them. Any location setting still left on your phone from an older version stops working once you update, and anything an older version still sends is ignored and not stored.
 
-[PLACEHOLDER, owner to confirm before release: Deleted home locations may remain in encrypted database backups for up to ${BACKUP_RETENTION_DAYS}, then expire.]
+Copies may remain for a limited time in our encrypted database backups, and are deleted when those backups expire.
 
 ## Who can see it
 

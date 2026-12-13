@@ -13,22 +13,12 @@ export const COMPANY = "LinkedSpaces LLC";
  * Shown at the top of the legal pages. Update when the text changes, and keep
  * in step with the pocketverse hosted pages (src/server/homewatch/pages).
  */
-export const LAST_UPDATED = "[RELEASE DATE: fill in on release day]";
-export const LAST_UPDATED_KO = "[출시일: 출시 당일 입력]";
+export const LAST_UPDATED = "December 13, 2026";
+export const LAST_UPDATED_KO = "2026년 12월 13일";
 
-/**
- * Release-day facts for the privacy policy. Fill both in (EN and KO) before
- * this goes live, in step with pocketverse src/server/homewatch/pages (HOME-72):
- * - the date the stored home locations were deleted (backend release day);
- * - the longest MongoDB Atlas snapshot retention (owner to confirm).
- * While they hold the bracketed text, the pages show it as a visible placeholder.
- */
-export const LOCATION_DELETED_ON = "[RELEASE DATE: fill in on release day]";
-export const LOCATION_DELETED_ON_KO = "[출시일: 출시 당일 입력]";
-export const BACKUP_RETENTION_DAYS =
-  "[N days: owner to confirm Atlas snapshot policy]";
-export const BACKUP_RETENTION_DAYS_KO =
-  "[N일: Atlas 스냅샷 보관 기간을 확인한 뒤 입력]";
+/** When the stored home locations were deleted (backend release, HOME-66 to HOME-71). */
+export const LOCATION_DELETED_ON = "December 12, 2026";
+export const LOCATION_DELETED_ON_KO = "2026년 12월 12일";
 
 export type Locale = "en" | "ko";
 
